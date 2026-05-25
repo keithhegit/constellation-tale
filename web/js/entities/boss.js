@@ -16,7 +16,8 @@ export class Boss {
     this.type = type;
     this.sprite = A.bosses[type];
     this.level = level;
-    this.maxHp = 600 + (level - 1) * 350;
+    // 难度强化：基础 600→800，每级增量 350→550（同类 BOSS 第二只起明显更硬）
+    this.maxHp = 800 + (level - 1) * 550;
     this.hp = this.maxHp;
     this.x = DESIGN_W / 2;
     this.y = -200;
@@ -79,7 +80,7 @@ export class Boss {
           sprite: this.bulletA, size: 24, radius: 8,
         }));
       }
-      this.fireT = 0.55;
+      this.fireT = 0.48;
     } else if (mode === 1) {
       // 5 路向下扇形
       for (let i = -2; i <= 2; i++) {
@@ -92,7 +93,7 @@ export class Boss {
           rotation: a + Math.PI / 2,
         }));
       }
-      this.fireT = 0.32;
+      this.fireT = 0.28;
     } else {
       // 追踪 3 连发
       for (let i = 0; i < 3; i++) {
@@ -106,7 +107,7 @@ export class Boss {
           sprite: this.bulletA, size: 26, radius: 8,
         }));
       }
-      this.fireT = 0.28;
+      this.fireT = 0.24;
     }
   }
 
@@ -136,7 +137,7 @@ export class Boss {
         }));
       }
     }
-    this.fireT = 0.42 - (1 - ratio) * 0.18;
+    this.fireT = 0.36 - (1 - ratio) * 0.20;
   }
 
   hit(dmg) {

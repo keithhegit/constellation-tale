@@ -20,12 +20,14 @@ import { rand, randInt, pick, circleHit, clamp } from '../core/utils.js';
 import { GameOverScene } from './gameover.js';
 
 // 难度曲线：每隔 X 秒提升敌方 HP / 生成密度
-const DIFFICULTY_TICK = 30;   // 30s 提升 1 阶段
+const DIFFICULTY_TICK = 22;   // 22s 提升 1 阶段（原 30s，小兵更快变强）
 const BASE_SPAWN_INTERVAL = 0.85;
 const MIN_SPAWN_INTERVAL = 0.28;
+const SPAWN_INTERVAL_PER_STAGE = 0.07;  // 出生间隔每阶段缩短量（原 0.06）
+const ENEMY_SPEED_PER_STAGE = 12;       // 小兵速度每阶段增量（原 10）
 
-// BOSS 触发：每 90 秒一只 BOSS
-const BOSS_INTERVAL = 90;
+// BOSS 触发：每 75 秒一只 BOSS（原 90s）
+const BOSS_INTERVAL = 75;
 
 export class GameScene {
   constructor(charKey = 'h1') {
@@ -59,7 +61,7 @@ export class GameScene {
   enemyBaseHp() { return 1 + this.difficultyStage(); }
   spawnInterval() {
     return Math.max(MIN_SPAWN_INTERVAL,
-      BASE_SPAWN_INTERVAL - this.difficultyStage() * 0.06);
+      BASE_SPAWN_INTERVAL - this.difficultyStage() * SPAWN_INTERVAL_PER_STAGE);
   }
 
   // ============ 敌人生成 ============
@@ -72,7 +74,7 @@ export class GameScene {
     const sprite = randInt(0, 15);
 
     const baseHp = this.enemyBaseHp();
-    const speed = rand(110, 160) + stage * 10;
+    const speed = rand(110, 160) + stage * ENEMY_SPEED_PER_STAGE;
     const fireRate = stage >= 1 && Math.random() < 0.65 ? rand(1.4, 2.6) - stage * 0.05 : 0;
 
     this.enemies.push(new Enemy({
@@ -233,8 +235,8 @@ export class GameScene {
         if (dx * dx + dy * dy <= r * r) {
           bs.hit(b.damage);
           spawnHitSpark(b.x, b.y, '#ff5577');
-          // 击中 BOSS 也有少量能量
-          player.addEnergy(0.2);
+          // 击中 BOSS 也有少量能量（已削弱：0.2 → 0.05，避免舔屏速攒大招）
+          player.addEnergy(0.05);
           b.dead = true;
           if (bs.dead) this._onKill(bs);
           break;
