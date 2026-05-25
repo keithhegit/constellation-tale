@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <title>ASTRAL WINGS</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+
+    <div id="loading-screen" class="overlay">
+      <div class="brand">
+        <div class="brand-cn">ASTRAL</div>
+        <div class="brand-en">W&nbsp;I&nbsp;N&nbsp;G&nbsp;S</div>
+      </div>
+      <div class="bar">
+        <div class="bar-fill" id="loading-fill"></div>
+        <div class="bar-edge"></div>
+      </div>
+      <div class="loading-meta">
+        <div class="loading-label">LOADING ASSETS</div>
+        <div class="loading-percent" id="loading-percent">0%</div>
+      </div>
+      <div class="loading-detail" id="loading-detail">initialising&hellip;</div>
+    </div>
+
+    <div id="hint" class="hint-toast hidden"></div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

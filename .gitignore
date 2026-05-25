@@ -1,0 +1,27 @@
+# 大文件原始素材（已通过 scripts/ 处理为 web/assets/，不入库）
+raw/
+tmp_frames/
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# 节点（如果未来引入）
+node_modules/
+
+# 本地服务器日志
+*.log
