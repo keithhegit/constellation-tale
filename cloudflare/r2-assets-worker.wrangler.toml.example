@@ -1,0 +1,7 @@
+name = "astral-wings-assets"
+main = "r2-assets-worker.js"
+compatibility_date = "2026-06-07"
+
+[[r2_buckets]]
+binding = "ASSETS_BUCKET"
+bucket_name = "astral-wings-assets"

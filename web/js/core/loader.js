@@ -1,5 +1,7 @@
 // 资源加载器：从 manifest.json 加载所有图片、音频，并回报进度。
 
+import { manifestUrl, resolveAssetUrl } from '../config.js';
+
 let assets = null;
 
 export function getAssets() {
@@ -37,7 +39,10 @@ function loadAudio(src) {
  * onProgress(loaded, total, currentSrc)
  */
 export async function loadAll(onProgress) {
-  const manifest = await fetch('assets/manifest.json').then(r => r.json());
+  const manifest = await fetch(manifestUrl).then(r => {
+    if (!r.ok) throw new Error(`manifest load failed: ${r.status}`);
+    return r.json();
+  });
 
   // 把 manifest 平铺成 [{ key, src, type }] 列表，同时构造目标结构
   const tasks = [];
@@ -55,38 +60,38 @@ export async function loadAll(onProgress) {
   // images
   for (const k of Object.keys(manifest.images.characters)) {
     const src = manifest.images.characters[k];
-    tasks.push({ src, type: 'img', set: (img) => out.characters[k] = img });
+    tasks.push({ src: resolveAssetUrl(src), type: 'img', set: (img) => out.characters[k] = img });
   }
   for (const k of Object.keys(manifest.images.ships)) {
     const src = manifest.images.ships[k];
-    tasks.push({ src, type: 'img', set: (img) => out.ships[k] = img });
+    tasks.push({ src: resolveAssetUrl(src), type: 'img', set: (img) => out.ships[k] = img });
   }
   for (const k of Object.keys(manifest.images.bosses)) {
     const src = manifest.images.bosses[k];
-    tasks.push({ src, type: 'img', set: (img) => out.bosses[k] = img });
+    tasks.push({ src: resolveAssetUrl(src), type: 'img', set: (img) => out.bosses[k] = img });
   }
   manifest.images.enemies.forEach((src, i) => {
-    tasks.push({ src, type: 'img', set: (img) => out.enemies[i] = img });
+    tasks.push({ src: resolveAssetUrl(src), type: 'img', set: (img) => out.enemies[i] = img });
   });
   manifest.images.bullets.forEach((src) => {
     const name = src.split('/').pop().replace('.png', ''); // shuttle_purple
-    tasks.push({ src, type: 'img', set: (img) => out.bullets[name] = img });
+    tasks.push({ src: resolveAssetUrl(src), type: 'img', set: (img) => out.bullets[name] = img });
   });
   for (const k of Object.keys(manifest.images.powerups)) {
     const src = manifest.images.powerups[k];
-    tasks.push({ src, type: 'img', set: (img) => out.powerups[k] = img });
+    tasks.push({ src: resolveAssetUrl(src), type: 'img', set: (img) => out.powerups[k] = img });
   }
   // animations
   for (const animKey of Object.keys(manifest.animations)) {
     const frames = manifest.animations[animKey];
     frames.forEach((src, i) => {
-      tasks.push({ src, type: 'img', set: (img) => out.animations[animKey][i] = img });
+      tasks.push({ src: resolveAssetUrl(src), type: 'img', set: (img) => out.animations[animKey][i] = img });
     });
   }
   // audio
   for (const k of Object.keys(manifest.audio)) {
     const src = manifest.audio[k];
-    tasks.push({ src, type: 'audio', set: (a) => out.audio[k] = a });
+    tasks.push({ src: resolveAssetUrl(src), type: 'audio', set: (a) => out.audio[k] = a });
   }
 
   const total = tasks.length;
